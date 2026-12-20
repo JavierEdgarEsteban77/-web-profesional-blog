@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javier Esteban Bergas | Proyectos Técnicos, Planos y fischer SolarFix</title>
+  <meta name="description" content="Servicios freelance de desarrollo sobre planos, dimensionamiento fotovoltaico, cálculo estructural fischer SolarFix (EN 1991, EN 1993, EN 1999), memorias técnicas y listas de materiales (BOM)." />
+
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            tech: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+              900: '#0f2942',
+            },
+            solar: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Cuadrícula sutil estilo plano técnico para el Hero */
+    .blueprint-grid {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(12, 74, 110, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 74, 110, 0.055) 1px, transparent 1px),
+        linear-gradient(to right, rgba(12, 74, 110, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 74, 110, 0.025) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+    }
+
+    /* Micro-transición suave para tarjetas */
+    .card-hover {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Estado activo de navegación */
+    .nav-link.active {
+      color: #0369a1;
+      font-weight: 600;
+    }
+
+    /* Animación de entrada ligera */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-tech-200 selection:text-tech-900">
+
+  <!-- ========================================================= -->
+  <!-- 1. HEADER / NAVEGACIÓN FIJA                               -->
+  <!-- ========================================================= -->
+  <header id="header" class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+
+      <!-- Marca personal -->
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-tech-900 text-white flex items-center justify-center font-display font-bold text-sm tracking-tight relative overflow-hidden">
+          <span>JEB</span>
+          <span class="absolute bottom-0 inset-x-0 h-1 bg-solar-500"></span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-tech-700 transition-colors">
+            Javier Esteban Bergas
+          </div>
+          <div class="text-[11px] font-mono text-slate-500 uppercase tracking-wider">
+            Solar FV · Planos · Cálculos
+          </div>
+        </div>
+      </a>
+
+      <!-- Menú escritorio -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm text-slate-600" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link hover:text-tech-600 transition-colors">Inicio</a>
+        <a href="#servicios" class="nav-link hover:text-tech-600 transition-colors">Servicios</a>
+        <a href="#herramientas" class="nav-link hover:text-tech-600 transition-colors">Herramientas</a>
+        <a href="#trayectoria" class="nav-link hover:text-tech-600 transition-colors">Trayectoria</a>
+        <a href="#proyectos" class="nav-link hover:text-tech-600 transition-colors">Proyectos</a>
+        <a href="#contacto" class="nav-link hover:text-tech-600 transition-colors">Contacto</a>
+      </nav>
+
+      <!-- CTA + Botón menú móvil -->
+      <div class="flex items-center gap-3">
+        <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-tech-700 hover:bg-tech-800 text-white text-sm font-medium shadow-sm transition-colors">
+          <span>Solicitar presupuesto</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+
+        <button id="menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200" aria-label="Abrir menú" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1 shadow-lg">
+      <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Inicio</a>
+      <a href="#servicios" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Servicios</a>
+      <a href="#herramientas" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Herramientas</a>
+      <a href="#trayectoria" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Trayectoria</a>
+      <a href="#proyectos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Proyectos</a>
+      <a href="#contacto" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Contacto</a>
+      <div class="pt-2">
+        <a href="#contacto" class="mobile-link flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-tech-700 text-white text-sm font-medium">
+          Solicitar presupuesto
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- 2. HERO (SECCIÓN PRINCIPAL)                               -->
+    <!-- ========================================================= -->
+    <section id="inicio" class="blueprint-grid pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Columna izquierda: Copy principal -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-medium text-slate-700">
+              <span class="w-2 h-2 rounded-full bg-solar-500 animate-pulse"></span>
+              <span>Servicios técnicos freelance en remoto</span>
+              <span class="text-slate-300">|</span>
+              <span class="font-mono text-tech-700">España · Polonia · LATAM</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.1] tracking-tight">
+              Desarrollo sobre planos, cálculos solares y <span class="text-tech-700">documentación técnica</span> con precisión
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              Apoyo técnico externo para instaladores, estudios de ingeniería y empresas del sector renovable. Especializado en diseño y dimensionamiento fotovoltaico, memorias técnicas y cálculo de estructuras con <strong class="font-semibold text-slate-900">fischer SolarFix (SOLARPANEL-FIX / FiXperience Suite)</strong> bajo normativa Eurocódigo.
+            </p>
+
+            <!-- Botones CTA -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-tech-700 hover:bg-tech-800 text-white font-medium text-sm sm:text-base shadow-sm transition-colors">
+                <span>Solicitar presupuesto</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a href="#servicios" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-medium text-sm sm:text-base transition-colors">
+                <span>Ver servicios</span>
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              </a>
+            </div>
+
+            <!-- Franja compacta de datos verificados -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200/90 max-w-2xl">
+              <div>
+                <div class="font-mono text-xs text-slate-500 uppercase tracking-wider">Certificación</div>
+                <div class="font-display font-bold text-slate-900 text-sm sm:text-base mt-0.5">TÜV Rheinland</div>
+                <div class="text-xs text-slate-500">Solar-Fix · Hasta 2031</div>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-slate-500 uppercase tracking-wider">Normativa estructural</div>
+                <div class="font-display font-bold text-slate-900 text-sm sm:text-base mt-0.5">Eurocódigos 1, 3 y 9</div>
+                <div class="text-xs text-slate-500">EN 1991 · 1993 · 1999</div>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <div class="font-mono text-xs text-slate-500 uppercase tracking-wider">Entregables</div>
+                <div class="font-display font-bold text-slate-900 text-sm sm:text-base mt-0.5">Planos, BOM y Memorias</div>
+                <div class="text-xs text-slate-500">PVGIS · PVsol · AutoCAD</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Tarjeta técnica tipo ficha de plano -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+              <!-- Barra superior técnica -->
+              <div class="bg-tech-900 px-5 py-3 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>FICHA_PERFIL_TECNICO.PDF</span>
+                <span class="text-solar-400">REV. 2026</span>
+              </div>
+
+              <div class="p-6 space-y-5">
+                <!-- Insignia TÜV Rheinland fiel a los datos aportados -->
+                <!-- NOTA: Si deseas usar la imagen PNG exacta, sustituye este bloque por <img src="tu-insignia-tuv.png" alt="TÜV Rheinland Certified Qualification" class="w-full max-w-[280px]" /> -->
+                <div class="flex items-stretch rounded-lg border border-slate-200 overflow-hidden bg-slate-100">
+                  <div class="bg-white px-4 py-3 flex flex-col items-center justify-center border-r border-slate-200 min-w-[104px]">
+                    <svg class="w-10 h-10 text-[#0071B9]" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+                      <path d="M32 4 6 50h52L32 4Z" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+                      <path d="M21 38c6-3 16-3 22 0M25 29c4-2 10-2 14 0" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="text-[9px] font-bold tracking-tight text-slate-900 mt-1">TÜV Rheinland</span>
+                    <span class="mt-1 px-2 py-0.5 rounded bg-[#0071B9] text-white text-[8px] font-bold uppercase tracking-wider">Certified</span>
+                  </div>
+                  <div class="p-3 flex flex-col justify-between text-slate-800 flex-1">
+                    <div>
+                      <div class="text-xs font-semibold leading-tight">Certified Qualification</div>
+                      <div class="text-[11px] text-slate-600 mt-0.5">Valid for: <strong class="text-slate-900">5 Years</strong></div>
+                    </div>
+                    <div class="pt-2 mt-2 border-t border-slate-200 text-[10px] font-mono text-slate-600 leading-snug">
+                      <div>www.tuv.com</div>
+                      <div>Marca ID: 0000072926</div>
+                      <div class="text-tech-700 font-semibold">Cert. ID: 0217528646</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Resumen rápido de entregables -->
+                <div class="space-y-2.5 text-sm">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Especialidades activas</div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1 w-1.5 h-1.5 rounded-full bg-tech-600 shrink-0"></span>
+                    <span class="text-slate-700">Estructuras FV en cubiertas coplanar, plana, trapezoidal y sándwich.</span>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1 w-1.5 h-1.5 rounded-full bg-tech-600 shrink-0"></span>
+                    <span class="text-slate-700">Cálculo de cargas de viento y nieve (EN 1991) y verificación acero/aluminio (EN 1993 / EN 1999).</span>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1 w-1.5 h-1.5 rounded-full bg-tech-600 shrink-0"></span>
+                    <span class="text-slate-700">Planos de instalación, despiece, listas de materiales (BOM) e informes técnicos.</span>
+                  </div>
+                </div>
+
+                <!-- Enlace real Certipedia -->
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                  <span class="text-slate-500">Vigencia personal: <strong class="text-slate-800">24/02/2031</strong></span>
+                  <a href="https://www.certipedia.com/search/matching_qualified_persons?q=Javier+Edgar+Esteban" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono font-medium text-tech-700 bg-tech-50 hover:bg-tech-100 border border-tech-200 px-2.5 py-1 rounded transition-colors">
+                    <span>Verificar en Certipedia</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. SERVICIOS FREELANCE                                    -->
+    <!-- ========================================================= -->
+    <section id="servicios" class="py-20 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 fade-up">
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-tech-600 mb-2">01 / Servicios freelance</div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            Soluciones técnicas claras, listas para obra o presentación
+          </h2>
+          <p class="mt-3 text-slate-600 text-base sm:text-lg">
+            Colaboración flexible por proyecto o por horas para descargar trabajo técnico de oficina. Recibe entregables ordenados, verificables y adaptados a tus planos y requisitos.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Servicio 1 -->
+          <article class="card-hover fade-up bg-slate-50 rounded-xl border border-slate-200 p-6 flex flex-col">
+            <div class="w-11 h-11 rounded-lg bg-tech-100 text-tech-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Desarrollo técnico sobre planos</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Interpretación técnica de documentación de partida, replanteo sobre cubierta y ajuste de trazados para proyectos solares fotovoltaicos en hogares, comercio e industria.
+            </p>
+            <div class="mt-auto pt-4 border-t border-slate-200/80">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-2">Entregables habituales</div>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Planos de implantación y montaje en AutoCAD / PDF</li>
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Distribución de módulos y puntos de fijación</li>
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Revisión geométrica y detección de interferencias</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Servicio 2 (Destacado fischer SolarFix) -->
+          <article class="card-hover fade-up bg-tech-900 text-white rounded-xl border border-tech-800 p-6 flex flex-col relative overflow-hidden">
+            <div class="absolute top-4 right-4 px-2.5 py-1 rounded bg-solar-500/20 border border-solar-400/40 text-solar-300 font-mono text-[10px] uppercase tracking-wider">
+              Especialidad
+            </div>
+            <div class="w-11 h-11 rounded-lg bg-white/10 text-solar-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Estructuras y cálculo fischer SolarFix</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Diseño de sistemas de fijación FV mediante <strong class="text-white">SOLARPANEL-FIX / FiXperience Suite</strong> para cubiertas coplanares, planas, trapezoidales y sándwich.
+            </p>
+            <div class="mt-auto pt-4 border-t border-white/15">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2">Entregables habituales</div>
+              <ul class="space-y-1.5 text-sm text-slate-200">
+                <li class="flex items-start gap-2"><span class="text-solar-400 font-bold">›</span> Cálculo de cargas de viento y nieve (EN 1991)</li>
+                <li class="flex items-start gap-2"><span class="text-solar-400 font-bold">›</span> Verificaciones estructurales (EN 1993 y EN 1999)</li>
+                <li class="flex items-start gap-2"><span class="text-solar-400 font-bold">›</span> Informe técnico de cálculo y plano de instalación</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="card-hover fade-up bg-slate-50 rounded-xl border border-slate-200 p-6 flex flex-col">
+            <div class="w-11 h-11 rounded-lg bg-tech-100 text-tech-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Documentación técnica y listas BOM</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Preparación y revisión de memorias técnicas, despieces exactos y listados de materiales estructurados para compras, presupuestación y ejecución sin errores.
+            </p>
+            <div class="mt-auto pt-4 border-t border-slate-200/80">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-2">Entregables habituales</div>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Listas de materiales y fijaciones (BOM)</li>
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Memorias técnicas y criterios de eficiencia</li>
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Revisión documental de procedimientos HSE</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article class="card-hover fade-up bg-slate-50 rounded-xl border border-slate-200 p-6 flex flex-col">
+            <div class="w-11 h-11 rounded-lg bg-tech-100 text-tech-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Dimensionamiento solar e integración</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Estimación de producción y dimensionamiento de instalaciones fotovoltaicas e híbridas (paneles híbridos Ecomesh, inversores Ingeteam) con criterios REBT-RITE.
+            </p>
+            <div class="mt-auto pt-4 border-t border-slate-200/80">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-2">Entregables habituales</div>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Simulaciones de generación en PVGIS y PVsol</li>
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Dimensionamiento base de equipos e integración</li>
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Apoyo en eficiencia energética (eólica/aerotérmica/hidráulica)</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Servicio 5 -->
+          <article class="card-hover fade-up bg-slate-50 rounded-xl border border-slate-200 p-6 flex flex-col">
+            <div class="w-11 h-11 rounded-lg bg-tech-100 text-tech-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Análisis de datos y reporting técnico</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Soporte complementario en tratamiento de datos energéticos, automatización de tablas técnicas e informes ejecutivos claros para seguimiento de proyectos.
+            </p>
+            <div class="mt-auto pt-4 border-t border-slate-200/80">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-2">Entregables habituales</div>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Cuadros de mando en Power BI / Streamlit</li>
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Limpieza y procesos ETL (Python, SQL)</li>
+                <li class="flex items-start gap-2"><span class="text-solar-600 font-bold">›</span> Consolidación de datos y métricas de rendimiento</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Tarjeta de escalabilidad / consulta personalizada -->
+          <article class="fade-up bg-gradient-to-br from-solar-50 to-white rounded-xl border border-dashed border-solar-400 p-6 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-solar-600 font-semibold mb-3">Colaboración a medida</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-2">¿Tienes un encargo puntual o recurrente?</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Envía tus planos, requisitos de cubierta o especificaciones de obra. Evaluamos alcance, plazo y entregables antes de iniciar, sin compromiso.
+              </p>
+            </div>
+            <div class="mt-6">
+              <a href="#contacto" class="inline-flex items-center gap-2 text-sm font-semibold text-tech-700 hover:text-tech-900 transition-colors">
+                <span>Enviar especificaciones</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. CUALIFICACIÓN DESTACADA Y HERRAMIENTAS                 -->
+    <!-- ========================================================= -->
+    <section id="herramientas" class="py-20 bg-slate-50 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 fade-up">
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-tech-600 mb-2">02 / Cualificación y stack técnico</div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            Software especializado, normativas y certificación vigente
+          </h2>
+          <p class="mt-3 text-slate-600 text-base sm:text-lg">
+            Combinación de cualificación certificada en montaje estructural fotovoltaico, herramientas de diseño e ingeniería solar y capacidades de análisis de datos.
+          </p>
+        </div>
+
+        <!-- Bloque destacado: fischer SolarFix + TÜV Rheinland -->
+        <div class="fade-up bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tech-50 border border-tech-200 text-tech-800 font-mono text-xs font-medium">
+                <span>Cualificación destacada · TÜV Rheinland &amp; FISCHER Ibérica S.A.U.</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                fischer SolarFix — SOLARPANEL-FIX / FiXperience Suite
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Certificado como <strong class="text-slate-900">Professional Installer of FISCHER SOLAR-FIX System</strong> (TÜV Rheinland Certified Qualification ID <span class="font-mono text-tech-700 font-medium">0217528646</span>, vigente hasta el <span class="font-mono">24-02-2031</span>). Dominio del sistema y software para el diseño de estructuras de montaje fotovoltaicas, verificaciones normativas, elaboración de planos de instalación, listas de materiales (BOM) e informes técnicos.
+              </p>
+
+              <!-- Chips normativas y cubiertas -->
+              <div class="pt-2 grid sm:grid-cols-2 gap-4">
+                <div class="bg-slate-50 rounded-lg border border-slate-200 p-4">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-2">Normativas y verificaciones</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-mono text-slate-800">EN 1991 · Eurocódigo 1</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-mono text-slate-800">EN 1993 · Eurocódigo 3</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-mono text-slate-800">EN 1999 · Eurocódigo 9</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-2">Cargas de viento y nieve y comprobaciones estructurales.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-lg border border-slate-200 p-4">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-2">Tipologías y procedimientos</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-medium text-slate-800">Coplanar</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-medium text-slate-800">Plana</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-medium text-slate-800">Trapezoidal</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-medium text-slate-800">Sándwich</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-2">Fijación, impermeabilización, ensamblaje y seguridad HSE.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna de metadatos del certificado -->
+            <div class="lg:col-span-4 bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-3">
+              <div class="font-mono text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">Datos verificables</div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600">Entidad</span>
+                <span class="font-semibold text-slate-900">TÜV Rheinland</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600">Colaborador</span>
+                <span class="font-semibold text-slate-900 text-right">FISCHER Ibérica</span>
+              </div>
+              <div class="flex items-center justify-between text-sm gap-2">
+                <span class="text-slate-600">ID Cert
