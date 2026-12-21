@@ -1,0 +1,10 @@
+INSTRUCCIONES DE INTEGRACIÓN
+
+1. Este index.html se ha construido sobre el archivo aportado index 3.html, conservando sus secciones y enlaces.
+2. En el repositorio: index.html va en la raíz y solar.js debe quedar en functions/api/solar.js (crear las carpetas).
+3. Mantén solar-data.png, diseno-fotovoltaico.png, machine-learning.png y Certipedia.png existentes junto a index.html. No están incluidos en el ZIP.
+4. Se requiere un despliegue Cloudflare Pages con Functions desde GitHub. Si el proyecto usa Workers Builds u otra modalidad, adaptar el endpoint.
+5. Esta versión usa coordenadas exactas introducidas manualmente, más etiqueta de localidad. No convierte domicilios a coordenadas; evita servicios de geocodificación con restricciones comerciales.
+6. El dashboard muestra datos históricos mensuales reales cuando la consulta responde, sin datos sintéticos. La comparación no guarda visitas de terceros.
+7. La consulta horaria y un módulo especializado de bombeo serán fases posteriores.
+8. Probar en una rama de vista previa antes de sustituir producción. No se ha probado conectividad real con PVGIS desde Cloudflare.
