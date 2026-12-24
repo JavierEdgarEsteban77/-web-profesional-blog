@@ -24,7 +24,10 @@ async function solar(request) {
     const months=fixed.map(m=>({h:Number(m['H(i)_m']),e:Number(m.E_m)}));
     if(months.some(m=>!Number.isFinite(m.h)||!Number.isFinite(m.e)))return json({error:'Valores solares incompletos'},502);
     return json({irr:months.reduce((a,m)=>a+m.h,0),energy:months.reduce((a,m)=>a+m.e,0),months});
-  } catch(e) {return json({error:'No se pudo consultar PVGIS. Inténtalo de nuevo.'},502)}
+  } catch(e) {
+    console.error('Error al consultar PVGIS:', e);
+    return json({error:'No se pudo consultar PVGIS. Inténtalo de nuevo.'},502);
+  }
 }
 export default {
   async fetch(request, env) {
